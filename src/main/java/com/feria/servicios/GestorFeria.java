@@ -74,7 +74,7 @@ public class GestorFeria {
     public List<Emprendedor> getEmprendedoresConStockBajo() {
         List<Emprendedor> resultado = new ArrayList<>();
         for (Emprendedor e : emprendedores) {
-            for (Producto p : e.prods) {
+            for (Producto p : e.productos) {
                 if (p.hayStockBajo()) {
                     resultado.add(e);
                     break;

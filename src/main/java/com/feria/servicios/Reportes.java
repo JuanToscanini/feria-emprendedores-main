@@ -8,7 +8,7 @@ public class Reportes {
         String reporte = "=== REPORTE DE EMPRENDEDORES - CATEGORÍA: " + categoria + " ===\n";
 
         for (Emprendedor e : gestor.emprendedores) {
-            if (e.cat.equals(categoria)) {
+            if (e.categoria.equals(categoria)) {
                 reporte += e.mostrarInfoYValidar();
                 reporte += "---\n";
             }
@@ -17,10 +17,10 @@ public class Reportes {
         return reporte;
     }
 
-    public String generarReportePorCategoriaAlternativo(GestorFeria gestor, String cat) {
-        String resultado = "REPORTE CATEGORIA " + cat + "\n";
+    public String generarReportePorCategoriaAlternativo(GestorFeria gestor, String categoria) {
+        String resultado = "REPORTE CATEGORIA " + categoria + "\n";
         for (Emprendedor e : gestor.emprendedores) {
-            if (e.cat.equals(cat)) {
+            if (e.categoria.equals(categoria)) {
                 resultado += e.getNombre() + "\n";
             }
         }
@@ -49,7 +49,7 @@ public class Reportes {
 
         int emprendedoresStockBajo = 0;
         for (Emprendedor e : gestor.emprendedores) {
-            for (Producto p : e.prods) {
+            for (Producto p : e.productos) {
                 if (p.stock < 5) {
                     emprendedoresStockBajo++;
                     break;
