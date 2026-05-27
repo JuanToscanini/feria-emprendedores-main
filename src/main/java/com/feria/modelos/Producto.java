@@ -30,14 +30,17 @@ public class Producto {
 
 
     public boolean hayStockBajo() {
-        if (stock < 5) {
-            return true;
-        }
-        return false;
+        return stock < 5;
     }
 
+    public void reducirStock(int cantidad) {
+        if (cantidad < 0) {
+            throw new IllegalArgumentException("La cantidad a reducir no puede ser negativa");
+        }
+        this.stock -= cantidad;
+    }
 
-    public boolean isStockBajo() {
-        return stock < 5;
+    public int getStock() {
+        return stock;
     }
 }

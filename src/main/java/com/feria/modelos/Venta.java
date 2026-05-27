@@ -37,7 +37,7 @@ public class Venta {
     public void registrarPagoYActualizarStock(Producto p) {
         this.pagoRealizado = true;
         if (p != null) {
-            p.stock = p.stock - this.cantidad;
+            p.reducirStock(this.cantidad);
         }
         System.out.println("Pago registrado y stock actualizado");
     }

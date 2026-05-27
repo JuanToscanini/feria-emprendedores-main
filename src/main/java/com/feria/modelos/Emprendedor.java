@@ -2,6 +2,7 @@ package com.feria.modelos;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.feria.utils.Validadores;
 
 
 public class Emprendedor {
@@ -25,22 +26,14 @@ public class Emprendedor {
     }
 
 
-    public String mostrarInfoYValidar() {
+    public String mostrarInfo() {
         String info = "Emprendedor: " + nombre + "\n";
-        info += "ID: " + id + "\nombre";
+        info += "ID: " + id + "\n";
         info += "Contacto: " + telefono + " | " + email + "\n";
         info += "Categoría: " + categoria + "\n ";
 
-        // VALIDACIONES
-        if (nombre == null || nombre.length() < 2) {
-            info += "⚠️ NOMBRE DEMASIADO CORTO\nombre debe tener al menos 2 caracteres\n";
-        }
-        if (email == null || !email.contains("@")) {
-            info += "⚠️ EMAIL INVÁLIDO\n";
-        }
-        if (categoria == null || (!categoria.equals("comida") && !categoria.equals("artesania") && 
-                           !categoria.equals("tecnologia") && !categoria.equals("ropa"))) {
-            info += "⚠️ CATEGORÍA DESCONOCIDA\n";
+        if (!Validadores.validarEmprendedorCompleto(this)) {
+            info += "⚠️ DATOS INCOMPLETOS O INVÁLIDOS\n";
         }
 
         info += "Productos:\n";
@@ -49,16 +42,6 @@ public class Emprendedor {
         }
 
         return info;
-    }
-
-
-    public boolean validarCompleto() {
-        boolean valido = true;
-        if (nombre == null || nombre.length() < 2) valido = false;
-        if (email == null || !email.contains("@")) valido = false;
-        if (categoria == null || (!categoria.equals("comida") && !categoria.equals("artesania") && 
-                           !categoria.equals("tecnologia") && !categoria.equals("ropa"))) valido = false;
-        return valido;
     }
 
 

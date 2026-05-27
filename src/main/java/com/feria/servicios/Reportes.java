@@ -9,7 +9,7 @@ public class Reportes {
 
         for (Emprendedor e : gestor.emprendedores) {
             if (e.categoria.equals(categoria)) {
-                reporte += e.mostrarInfoYValidar();
+                reporte += e.mostrarInfo();
                 reporte += "---\n";
             }
         }
@@ -41,16 +41,13 @@ public class Reportes {
         System.out.println("Total productos: " + gestor.productos.size());
         System.out.println("Total ventas: " + gestor.ventas.size());
 
-        double totalVentas = 0;
-        for (Venta v : gestor.ventas) {
-            totalVentas += v.calcularTotalConDescuento();
-        }
+        double totalVentas = calcularVentasTotales(gestor);
         System.out.println("Total facturado: $" + totalVentas);
 
         int emprendedoresStockBajo = 0;
         for (Emprendedor e : gestor.emprendedores) {
             for (Producto p : e.productos) {
-                if (p.stock < 5) {
+                if (p.hayStockBajo()) {
                     emprendedoresStockBajo++;
                     break;
                 }

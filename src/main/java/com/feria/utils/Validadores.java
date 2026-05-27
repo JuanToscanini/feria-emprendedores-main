@@ -28,7 +28,7 @@ public class Validadores {
         if (!emailValido(e.email)) return false;
         if (!telefonoValido(e.telefono)) return false;
         if (e.nombre == null || e.nombre.length() < 2) return false;
-        if (e.categoria == null) return false;
+        if (!categoriaPermitida(e.categoria)) return false;
         return true;
     }
 

@@ -1,6 +1,7 @@
 package com.feria.servicios;
 
 import com.feria.modelos.*;
+import com.feria.utils.Validadores;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,12 +25,8 @@ public class GestorFeria {
 
         Emprendedor e = new Emprendedor(nombre, id, telefono, email, categoria);
 
-        if (nombre == null || nombre.length() < 2) {
-            System.out.println("Error: nombre inválido");
-            return;
-        }
-        if (email == null || !email.contains("@")) {
-            System.out.println("Error: email inválido");
+        if (!Validadores.validarEmprendedorCompleto(e)) {
+            System.out.println("Error: datos de emprendedor inválidos");
             return;
         }
 
@@ -58,7 +55,7 @@ public class GestorFeria {
             return;
         }
 
-        if (productoEncontrado.stock < cantidad) {
+        if (productoEncontrado.getStock() < cantidad) {
             System.out.println("Stock insuficiente");
             return;
         }
@@ -66,9 +63,9 @@ public class GestorFeria {
         Venta v = new Venta(idVenta, empId, prodNombre, cantidad, precio, fecha);
         ventas.add(v);
 
-        productoEncontrado.stock -= cantidad;
+        productoEncontrado.reducirStock(cantidad);
 
-        System.out.println("Venta registrada. Nuevo stock: " + productoEncontrado.stock);
+        System.out.println("Venta registrada. Nuevo stock: " + productoEncontrado.getStock());
     }
 
     public List<Emprendedor> getEmprendedoresConStockBajo() {
